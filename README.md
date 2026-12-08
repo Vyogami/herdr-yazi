@@ -6,7 +6,7 @@ Hiding the sidebar keeps `yazi` alive in a per-tab PTY session (tabs, selections
 
 ## How it works
 
-`yazi` runs inside a transparent Unix-socket PTY wrapper ([`pty_session.py`](pty_session.py)) instead of `tmux` or `screen`, passing escape sequences and Kitty graphics straight through.
+`yazi` runs inside a transparent Unix-socket PTY wrapper ([`bin/pty_session.py`](bin/pty_session.py)) instead of `tmux` or `screen`, passing escape sequences and Kitty graphics straight through.
 
 - **Toggle off (`ctrl+y`):** records the sidebar width if resized from 50/50, closes the Herdr pane, and detaches without stopping `yazi`.
 - **Toggle on:** opens a full-height right split (rebuilding multi-pane tabs if needed), restores your recorded width, replays terminal modes, and triggers a redraw.
