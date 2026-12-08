@@ -1,0 +1,30 @@
+id = "herdr-yazi"
+name = "Yazi Sidebar"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+platforms = ["linux", "macos"]
+description = "Full-height toggleable yazi right sidebar with persistent per-tab PTY session until q."
+
+[[actions]]
+id = "toggle"
+title = "yazi sidebar: toggle"
+description = "Open, hide (preserving state), or reopen the yazi right sidebar for the current tab"
+contexts = ["pane", "workspace"]
+command = ["bin/herdr-yazi", "toggle"]
+
+[[panes]]
+id = "sidebar"
+title = "yazi"
+placement = "split"
+command = ["bin/herdr-yazi", "sidebar"]
+
+[[events]]
+on = "tab.closed"
+command = ["bin/herdr-yazi", "on-event"]
+
+[[events]]
+on = "workspace.closed"
+command = ["bin/herdr-yazi", "on-event"]
+
+[[startup]]
+command = ["bin/herdr-yazi", "gc"]
